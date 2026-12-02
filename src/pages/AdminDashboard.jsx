@@ -1,7 +1,7 @@
 // Author: Rebekah McNeely
 
 import { useState, useEffect } from "react";
-import { supabase } from "../supabaseClient";
+import { supabase } from "../lib/supabase";
 
 const emptyAnimal = {
     name: "",
