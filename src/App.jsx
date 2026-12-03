@@ -5,6 +5,7 @@ import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdoptionApplication from "./pages/AdoptionApplication";
+import MedicalInfo from "./pages/components/MedicalInfo.jsx";
 import Contact from "./pages/Contact";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/adopt" element={<AdoptionApplication />} />
+        <Route path="/medical/:animalId" element={<MedicalInfo />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>
