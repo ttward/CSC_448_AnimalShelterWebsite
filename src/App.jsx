@@ -5,7 +5,7 @@ import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdoptionApplication from "./pages/AdoptionApplication";
-import MedicalInfo from "./pages/components/MedicalInfo.jsx";
+import MedicalInfo from "./lib/components/MedicalInfo.jsx";
 import Contact from "./pages/Contact";
 
 function App() {
