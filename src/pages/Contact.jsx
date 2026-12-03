@@ -1,8 +1,10 @@
 // Author: Rebekah McNeely
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { styles } from "..?lin/styles";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Contact() {
 
@@ -48,6 +50,40 @@ export default function Contact() {
         loadAnimals();
     }, []);
 
+    useEffect(() => {
+    async function loadProfile() {
+        const {
+            data: { user }
+        } = await supabase.auth.getUser();
+
+        // Guests can still use the contact page.
+        if (!user) {
+            return;
+        }
+
+        const { data: profile } = await supabase
+            .from("profiles")
+            .select("first_name, last_name, email")
+            .eq("id", user.id)
+            .maybeSingle();
+
+        const fullName = [
+            profile?.first_name ??
+                user.user_metadata?.firstName,
+            profile?.last_name ??
+                user.user_metadata?.lastName
+        ].filter(Boolean).join(" ");
+
+        setForm(previous => ({
+            ...previous,
+            full_name: previous.full_name || fullName,
+            email: previous.email || profile?.email || user.email || ""
+        }));
+    }
+
+    loadProfile();
+}, []);
+
     function handleChange(e) {
         const { name, value } = e.target;
 
@@ -65,9 +101,7 @@ export default function Contact() {
         try {
             const contactMessage = {
                 ...form,
-                animal_id: form.animal_id
-                    ? Number(form.animal_id)
-                    : null
+                animal_id: form.animal_id || null
             };
 
             const { error } = await supabase
@@ -82,10 +116,12 @@ export default function Contact() {
                 "Your message was sent successfully!"
             );
 
-            setForm({
+            setForm(previous => ({
                 ...initialForm,
+                full_name: previous.full_name,
+                email: previous.email,
                 animal_id: ""
-            });
+            }));
 
         } catch (error) {
             setFeedback(
@@ -96,51 +132,75 @@ export default function Contact() {
         }
     }
 
-    return (
-        <main className="page-container">
+   return (
+    <main className={styles.page}>
 
-            <h1>Contact Us</h1>
+        <div className="mx-auto max-w-6xl">
 
-            <p>
+            <Link
+                to="/dashboard"
+                className={styles.link}
+            >
+                ← Back to Dashboard
+            </Link>
+
+            <h1 className={`${styles.heading} mt-6`}>
+                Contact Us
+            </h1>
+
+            <p className={styles.description}>
                 Contact our shelter with questions about
                 adoption, volunteering, or specific animals.
             </p>
 
-            <div className="contact-layout">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
 
-                <section>
-                    <h2>Send Us a Message</h2>
+                <section className={`${styles.card} lg:col-span-2`}>
 
-                    <form onSubmit={handleSubmit}>
+                    <h2 className="mb-6 text-xl font-semibold text-stone-800">
+                        Send Us a Message
+                    </h2>
 
-                        <label>
-                            Full Name
-                            <input
-                                name="full_name"
-                                value={form.full_name}
-                                onChange={handleChange}
-                                required
-                            />
-                        </label>
+                    <form
+                        onSubmit={handleSubmit}
+                        className={styles.form}
+                    >
 
-                        <label>
-                            Email Address
-                            <input
-                                type="email"
-                                name="email"
-                                value={form.email}
-                                onChange={handleChange}
-                                required
-                            />
-                        </label>
+                        <div className={styles.grid}>
+                            <label className={styles.label}>
+                                Full Name
 
-                        <label>
+                                <input
+                                    name="full_name"
+                                    value={form.full_name}
+                                    onChange={handleChange}
+                                    className={styles.input}
+                                    required
+                                />
+                            </label>
+
+                            <label className={styles.label}>
+                                Email Address
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={form.email}
+                                    onChange={handleChange}
+                                    className={styles.input}
+                                    required
+                                />
+                            </label>
+                        </div>
+
+                        <label className={styles.label}>
                             Which animal are you asking about?
 
                             <select
                                 name="animal_id"
                                 value={form.animal_id}
                                 onChange={handleChange}
+                                className={styles.input}
                             >
                                 <option value="">
                                     General Inquiry
@@ -157,22 +217,26 @@ export default function Contact() {
                             </select>
                         </label>
 
-                        <label>
+                        <label className={styles.label}>
                             Subject
+
                             <input
                                 name="subject"
                                 value={form.subject}
                                 onChange={handleChange}
+                                className={styles.input}
                                 required
                             />
                         </label>
 
-                        <label>
+                        <label className={styles.label}>
                             Message
+
                             <textarea
                                 name="message"
                                 value={form.message}
                                 onChange={handleChange}
+                                className={styles.input}
                                 rows={6}
                                 required
                             />
@@ -181,69 +245,122 @@ export default function Contact() {
                         <button
                             type="submit"
                             disabled={submitting}
+                            className={`${styles.button} w-full`}
                         >
                             {submitting
                                 ? "Sending..."
                                 : "Send Message"}
                         </button>
 
-                        <p role="status">{feedback}</p>
+                        {feedback && (
+                            <p
+                                role="status"
+                                className={styles.feedback}
+                            >
+                                {feedback}
+                            </p>
+                        )}
 
                     </form>
                 </section>
 
-                <aside className="info-card">
+                <aside className={`${styles.card} space-y-6`}>
 
-                    <h2>Shelter Information</h2>
+                    <h2 className="text-xl font-semibold text-stone-800">
+                        Shelter Information
+                    </h2>
 
-                    <h3>Location</h3>
-                    <p>{shelter.address}</p>
+                    <div className="flex items-start gap-3">
+                        <MapPin className="shrink-0 text-emerald-800" />
 
-                    <h3>Phone</h3>
-                    <p>
-                        {shelter.phone ? (
-                            <a href={`tel:${shelter.phone}`}>
-                                {shelter.phone}
-                            </a>
-                        ) : "Phone number coming soon"}
-                    </p>
+                        <div>
+                            <h3 className="font-semibold">
+                                Location
+                            </h3>
 
-                    <h3>Email</h3>
-                    <p>
-                        {shelter.email ? (
-                            <a href={`mailto:${shelter.email}`}>
-                                {shelter.email}
-                            </a>
-                        ) : "Email address coming soon"}
-                    </p>
+                            <p className="mt-1 text-sm text-stone-600">
+                                {shelter.address}
+                            </p>
+                        </div>
+                    </div>
 
-                    <h3>Operating Hours</h3>
-                    <p>{shelter.hours}</p>
+                    <div className="flex items-start gap-3">
+                        <Phone className="shrink-0 text-emerald-800" />
 
-                    <h3>Follow Us</h3>
+                        <div>
+                            <h3 className="font-semibold">
+                                Phone
+                            </h3>
 
-                    {shelter.facebook && (
-                        <p>
-                            <a href={shelter.facebook}
+                            {shelter.phone ? (
+                                <a href={`tel:${shelter.phone}`}>
+                                    {shelter.phone}
+                                </a>
+                            ) : (
+                                <p>Coming soon</p>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                        <Mail className="shrink-0 text-emerald-800" />
+
+                        <div>
+                            <h3 className="font-semibold">
+                                Email
+                            </h3>
+
+                            {shelter.email ? (
+                                <a href={`mailto:${shelter.email}`}>
+                                    {shelter.email}
+                                </a>
+                            ) : (
+                                <p>Coming soon</p>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                        <Clock className="shrink-0 text-emerald-800" />
+
+                        <div>
+                            <h3 className="font-semibold">
+                                Operating Hours
+                            </h3>
+
+                            <p className="mt-1 text-sm text-stone-600">
+                                {shelter.hours}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                        {shelter.facebook && (
+                            <a
+                                href={shelter.facebook}
                                 target="_blank"
-                                rel="noopener noreferrer">
+                                rel="noopener noreferrer"
+                                className={styles.link}
+                            >
                                 Facebook
                             </a>
-                        </p>
-                    )}
+                        )}
 
-                    {shelter.instagram && (
-                        <p>
-                            <a href={shelter.instagram}
+                        {shelter.instagram && (
+                            <a
+                                href={shelter.instagram}
                                 target="_blank"
-                                rel="noopener noreferrer">
+                                rel="noopener noreferrer"
+                                className={styles.link}
+                            >
                                 Instagram
                             </a>
-                        </p>
-                    )}
+                        )}
+                    </div>
 
                 </aside>
+
             </div>
-        </main>
-    );
-}
+        </div>
+    </main>
+);
