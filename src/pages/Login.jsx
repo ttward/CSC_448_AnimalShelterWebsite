@@ -1,3 +1,4 @@
+// Author: Tia Ward
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import { Link, useNavigate } from "react-router-dom";
