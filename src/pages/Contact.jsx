@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
-import { styles } from "..?lin/styles";
+import { styles } from "../lib/styles";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Contact() {
@@ -364,3 +364,4 @@ export default function Contact() {
         </div>
     </main>
 );
+}

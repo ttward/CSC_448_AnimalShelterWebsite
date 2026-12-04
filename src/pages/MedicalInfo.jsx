@@ -32,8 +32,8 @@ export default function MedicalInfo() {
                         id,
                         name,
                         breed,
-                        photo_url,
-                        status,
+                        image_url,
+                        adoption_status,
                         vaccinations,
                         spayed_neutered,
                         dietary_needs,
@@ -133,9 +133,9 @@ export default function MedicalInfo() {
 
                 <div className="my-6 flex flex-wrap items-center gap-6">
 
-                    {animal.photo_url && (
+                    {animal.image_url && (
                         <img
-                            src={animal.photo_url}
+                            src={animal.image_url}
                             alt={animal.name}
                             className="h-28 w-28 rounded-2xl object-cover"
                         />
@@ -181,7 +181,7 @@ export default function MedicalInfo() {
 
                 <div className="mt-8 flex flex-wrap gap-4">
 
-                    {animal.status === "Available" && (
+                    {animal.adoption_status === "Available" && (
                         <Link
                             to={`/adopt?animal=${animal.id}`}
                             className={styles.button}

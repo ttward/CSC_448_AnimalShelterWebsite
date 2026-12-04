@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
-import { styles } from "../lib/Styles";
+import { styles } from "../lib/styles";
 
 export default function AdoptionApplication() {
 
@@ -77,7 +77,7 @@ export default function AdoptionApplication() {
             const { data, error } = await supabase
                 .from("animals")
                 .select("id, name, breed")
-                .eq("status", "Available")
+                .eq("adoption_status", "Available")
                 .order("name");
 
             if (error) {
