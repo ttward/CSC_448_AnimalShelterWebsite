@@ -1,18 +1,46 @@
-# React + Vite
+Animal Shelter Website
+CSC 448 – Software Development
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Project Name: Programming02
+Repository: CSC_448_AnimalShelterWebsite
 
-Currently, two official plugins are available:
+Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+PawPlace Website is a web-based application designed to help animal shelters manage animal listings, connect with potential adopters, coordinate volunteers, and communicate with members of the community.
 
-## React Compiler
+The website provides an accessible and user-friendly platform where visitors can browse animals available for adoption, create accounts, submit adoption applications, and contact the shelter. Administrators can manage animal information, review adoption applications, oversee volunteer registrations, and respond to incoming messages.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The goal of this project is to simplify shelter operations while making the animal adoption process more convenient and accessible.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# CSC_448_AnimalShelterWebsite
-Implementation of the Animal Shelter Website.
+Main Features
+1. User Registration and Login
+Allows users to create accounts and securely log in.
+Provides access to user-specific dashboard functionality.
+Supports account authentication and session management.
+2. Volunteer Registration
+Allows individuals to register as shelter volunteers.
+Collects contact information, availability, and relevant experience.
+Allows administrators to review volunteer registrations and manage their status.
+3. Animal Listing and Profiles
+Displays animals currently listed by the shelter.
+Provides individual animal profiles with photographs and descriptions.
+Includes information such as breed, age, gender, size, and adoption status.
+4. Animal Search and Filtering
+Allows visitors to search for animals.
+Provides filtering options to help users find animals based on available characteristics.
+Makes browsing and discovering potential pets easier.
+5. Admin Dashboard and Management
+Provides administrators with a centralized management dashboard.
+Allows administrators to add, edit, and delete animal listings.
+Supports reviewing and approving or rejecting adoption applications.
+Allows volunteer registrations to be reviewed and managed.
+Provides tools to manage incoming contact messages.
+6. Online Adoption Application
+Allows potential adopters to submit adoption applications online.
+Collects applicant contact information and living situation details.
+Includes information about pet ownership experience and adoption motivation.
+Allows administrators to review application submissions and update their status.
+7. Animal Medical and Care Information
+Provides additional medical and care information for individual animals.
+Includes vaccination records and spay/neuter information.
+Displays dietary
