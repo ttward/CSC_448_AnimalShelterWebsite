@@ -35,7 +35,7 @@ export default function AnimalDetails() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7f6f1]">
+      <div className="flex min-h-screen items-center justify-center bg-[#fbf8f3]">
         Loading animal profile...
       </div>
     );
@@ -43,7 +43,7 @@ export default function AnimalDetails() {
 
   if (error || !animal) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f6f1] p-6">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#fbf8f3] p-6">
         <p className="text-red-600">
           {error || "Animal not found."}
         </p>
@@ -56,7 +56,7 @@ export default function AnimalDetails() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] p-6 md:p-10">
+    <main className="min-h-screen bg-[#fbf8f3] p-6 md:p-10">
       <div className="mx-auto max-w-4xl">
 
         <Link
@@ -128,15 +128,15 @@ export default function AnimalDetails() {
             </div>
 
             <Link
-            to={`/animals/${animal.id}/medical`}
-            className="mt-4 inline-flex rounded-xl border border-emerald-800 px-6 py-3 font-semibold text-emerald-800 hover:bg-emerald-50"
+            to={`/medical/${animal.id}`}
+            className="mr-3 mt-8 inline-flex rounded-xl border border-emerald-800 px-6 py-3 font-semibold text-emerald-800 hover:bg-emerald-50"
             >
             View Medical Information
             </Link>
 
             {animal.adoption_status === "Available" && (
               <Link
-                to={`/adopt/${animal.id}`}
+                to={`/adopt?animal=${animal.id}`}
                 className="mt-8 inline-flex rounded-xl bg-emerald-800 px-6 py-3 font-semibold text-white hover:bg-emerald-900"
               >
                 Apply to Adopt

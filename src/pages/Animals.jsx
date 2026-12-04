@@ -1,10 +1,8 @@
 // Author: Tia Ward
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import {
   PawPrint,
   Search,
-  ArrowLeft,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -93,11 +91,12 @@ export default function Animals() {
         breedFilter === "All" ||
         animal.breed === breedFilter;
 
+      const age = animal.age === null || animal.age === "" ? NaN : Number(animal.age);
       const matchesAge =
         ageFilter === "All" ||
-        (ageFilter === "Young" && animal.age >= 0 && animal.age <= 2) ||
-        (ageFilter === "Adult" && animal.age >= 3 && animal.age <= 7) ||
-        (ageFilter === "Senior" && animal.age >= 8);
+        (ageFilter === "Young" && age >= 0 && age < 3) ||
+        (ageFilter === "Adult" && age >= 3 && age < 8) ||
+        (ageFilter === "Senior" && age >= 8);
 
       const matchesSize =
         sizeFilter === "All" ||
@@ -153,20 +152,12 @@ export default function Animals() {
     statusFilter !== "All";
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] p-6 md:p-10">
+    <main className="min-h-screen bg-[#fbf8f3] p-6 md:p-10">
       <div className="mx-auto max-w-6xl">
 
-        {/* Back Button */}
-        <Link
-          to="/dashboard"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800"
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </Link>
 
         {/* Header */}
-        <section className="rounded-3xl bg-emerald-900 p-8 text-white md:p-12">
+        <section className="rounded-3xl bg-gradient-to-br from-emerald-900 to-emerald-700 p-8 text-white md:p-12">
           <div className="flex items-center gap-3">
             <PawPrint size={32} />
 

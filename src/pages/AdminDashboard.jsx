@@ -218,12 +218,6 @@ export default function AdminDashboard() {
 
                 {/* Dashboard Header */}
 
-                <Link
-                    to="/dashboard"
-                    className={styles.link}
-                >
-                    ← Back to Dashboard
-                </Link>
 
                 <h1 className={`${styles.heading} mt-6`}>
                     Admin Dashboard

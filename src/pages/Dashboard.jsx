@@ -192,7 +192,7 @@ export default function Dashboard() {
   // Dashboard loading
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f7f6f1]">
+      <div className="min-h-screen flex items-center justify-center bg-[#fbf8f3]">
         <p className="text-stone-600">
           Loading your account...
         </p>
@@ -203,7 +203,7 @@ export default function Dashboard() {
   // Dashboard error
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f7f6f1] p-6">
+      <div className="min-h-screen flex items-center justify-center bg-[#fbf8f3] p-6">
         <div className="rounded-2xl bg-white p-8 shadow-sm max-w-lg w-full">
           <h2 className="text-xl font-bold text-red-700">
             Unable to load dashboard
@@ -227,7 +227,7 @@ export default function Dashboard() {
   if (!profile) return null;
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] p-6 md:p-10">
+    <main className="min-h-screen bg-[#fbf8f3] p-6 md:p-10">
 
       <div className="mx-auto max-w-6xl">
 
@@ -241,7 +241,7 @@ export default function Dashboard() {
 
             <div>
               <h1 className="text-xl font-bold text-stone-800">
-                A Place for Every Paw
+                Paw Place
               </h1>
 
               <p className="text-sm text-stone-500">
@@ -261,7 +261,7 @@ export default function Dashboard() {
         </div>
 
         {/* Welcome */}
-        <section className="rounded-3xl bg-emerald-900 p-8 text-white shadow-lg">
+        <section className="rounded-3xl bg-gradient-to-br from-emerald-900 to-emerald-700 p-8 text-white shadow-lg">
           <p className="text-sm font-medium text-emerald-100">
             Welcome back!
           </p>
@@ -444,7 +444,7 @@ export default function Dashboard() {
                     </p>
 
                     <Link
-                      to={`/medical/${animal.id}`}
+                      to={`/animals/${animal.id}`}
                       className="mt-5 block rounded-xl bg-emerald-800 px-4 py-3 text-center font-semibold text-white hover:bg-emerald-900"
                     >
                       View Animal

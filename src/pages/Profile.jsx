@@ -1,13 +1,12 @@
 //Author: Tia Ward
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import {
   PawPrint,
   UserRound,
   Mail,
   Lock,
-  ArrowLeft,
   Save,
 } from "lucide-react";
 
@@ -185,24 +184,17 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f7f6f1]">
+      <div className="min-h-screen flex items-center justify-center bg-[#fbf8f3]">
         Loading your profile...
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] p-6 md:p-10">
+    <main className="min-h-screen bg-[#fbf8f3] p-6 md:p-10">
       <div className="mx-auto max-w-3xl">
 
         {/* Header */}
-        <Link
-          to="/dashboard"
-          className="inline-flex items-center gap-2 font-semibold text-emerald-800 hover:text-emerald-950"
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </Link>
 
         <div className="mb-8 mt-8 flex items-center gap-4">
           <div className="rounded-2xl bg-emerald-800 p-4 text-white">

@@ -94,7 +94,7 @@ export default function Register() {
     "w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3.5 text-sm text-stone-800 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10 placeholder:text-stone-400";
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] p-4 md:p-8">
+    <main className="min-h-screen bg-[#fbf8f3] p-4 md:p-8">
       <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl overflow-hidden rounded-3xl bg-white shadow-xl lg:grid-cols-2">
 
         {/* LEFT SIDE - IMAGE */}
@@ -113,7 +113,7 @@ export default function Register() {
               <PawPrint size={28} />
             </div>
             <span className="text-lg font-semibold tracking-wide">
-              A Place for Every Paw
+              Paw Place
             </span>
           </div>
 
@@ -145,7 +145,7 @@ export default function Register() {
             <div className="mb-10 flex items-center gap-2 lg:hidden">
               <PawPrint className="text-emerald-800" size={28} />
               <span className="font-semibold text-emerald-900">
-                A Place for Every Paw
+                Paw Place
               </span>
             </div>
 

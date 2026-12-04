@@ -11,12 +11,16 @@ import Profile from "./pages/Profile.jsx";
 import Animals from "./pages/Animals.jsx";
 import AnimalDetails from "./pages/AnimalDetails.jsx";
 import Favorites from "./pages/Favorites.jsx";
+import MyApplications from "./pages/MyApplications.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
+import NavBar from "./components/NavBar.jsx";
 import VolunteerRegistration from "./pages/VolunteerRegistration.jsx";
 import VolunteerOpportunities from "./pages/VolunteerOpportunities.jsx";
 
 function App() {
   return (
     <BrowserRouter>
+      <NavBar />
       <Routes>
         {/* Public pages */}
         <Route path="/" element={<Navigate to="/animals" replace />} />
@@ -32,6 +36,7 @@ function App() {
         {/* Authentication */}
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
         {/* User pages */}
         <Route path="/dashboard" element={<Dashboard />} />
@@ -39,6 +44,7 @@ function App() {
         <Route path="/adopt" element={<AdoptionApplication />} />
         <Route path="/adopt/:animalId" element={<AdoptionApplication />} />
         <Route path="/favorites" element={<Favorites />} />
+        <Route path="/my-applications" element={<MyApplications />} />
 
         {/* Admin */}
         <Route path="/admin" element={<AdminDashboard />} />

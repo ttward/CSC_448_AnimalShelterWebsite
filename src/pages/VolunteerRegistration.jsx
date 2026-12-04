@@ -1,7 +1,6 @@
 // Author: Tia Ward
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { PawPrint, ArrowLeft, CheckCircle } from "lucide-react";
+import { PawPrint, CheckCircle } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
 export default function VolunteerRegistration() {
@@ -75,18 +74,11 @@ export default function VolunteerRegistration() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] p-6 md:p-10">
+    <main className="min-h-screen bg-[#fbf8f3] p-6 md:p-10">
       <div className="mx-auto max-w-3xl">
 
-        <Link
-          to="/dashboard"
-          className="mb-6 inline-flex items-center gap-2 font-semibold text-emerald-800"
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </Link>
 
-        <section className="rounded-3xl bg-emerald-900 p-8 text-white md:p-10">
+        <section className="rounded-3xl bg-gradient-to-br from-emerald-900 to-emerald-700 p-8 text-white md:p-10">
           <PawPrint size={38} />
 
           <h1 className="mt-4 text-3xl font-bold">

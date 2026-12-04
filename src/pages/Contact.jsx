@@ -1,7 +1,7 @@
 // Author: Rebekah McNeely
 
 import { useState, useEffect } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { styles } from "../lib/styles";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
@@ -137,12 +137,6 @@ export default function Contact() {
 
         <div className="mx-auto max-w-6xl">
 
-            <Link
-                to="/dashboard"
-                className={styles.link}
-            >
-                ← Back to Dashboard
-            </Link>
 
             <h1 className={`${styles.heading} mt-6`}>
                 Contact Us

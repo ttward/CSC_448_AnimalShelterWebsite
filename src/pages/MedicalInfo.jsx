@@ -75,12 +75,6 @@ export default function MedicalInfo() {
                         {error || "Animal not found."}
                     </p>
 
-                    <Link
-                        to="/dashboard"
-                        className={styles.link}
-                    >
-                        Back to Dashboard
-                    </Link>
                 </div>
             </main>
         );
@@ -124,12 +118,6 @@ export default function MedicalInfo() {
 
             <div className={styles.container}>
 
-                <Link
-                    to="/dashboard"
-                    className={styles.link}
-                >
-                    ← Back to Dashboard
-                </Link>
 
                 <div className="my-6 flex flex-wrap items-center gap-6">
 

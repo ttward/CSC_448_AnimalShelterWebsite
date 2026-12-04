@@ -1,7 +1,7 @@
 // Author: Tia Ward
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Heart, PawPrint, ArrowLeft } from "lucide-react";
+import { Heart, PawPrint } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import AnimalCard from "../components/AnimalCard";
 
@@ -52,19 +52,12 @@ export default function Favorites() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] p-6 md:p-10">
+    <main className="min-h-screen bg-[#fbf8f3] p-6 md:p-10">
       <div className="mx-auto max-w-6xl">
 
-        <Link
-          to="/dashboard"
-          className="mb-6 inline-flex items-center gap-2 font-semibold text-emerald-800"
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </Link>
 
         {/* Header */}
-        <section className="rounded-3xl bg-emerald-900 p-8 text-white md:p-12">
+        <section className="rounded-3xl bg-gradient-to-br from-emerald-900 to-emerald-700 p-8 text-white md:p-12">
           <div className="flex items-center gap-3">
             <Heart size={32} className="fill-white" />
 

@@ -1,13 +1,14 @@
 // Author: Rebekah McNeely
 
 import { useState, useEffect } from "react";
-import { useSearchParams, useNavigate, Link } from "react-router-dom";
+import { useSearchParams, useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { styles } from "../lib/styles";
 
 export default function AdoptionApplication() {
 
     const [searchParams] = useSearchParams();
+    const { animalId } = useParams();
     const [animals, setAnimals] = useState([]);
     const [feedback, setFeedback] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -16,7 +17,7 @@ export default function AdoptionApplication() {
     const [loading, setLoading] = useState(true);
 
     const initialForm = {
-        animal_id: searchParams.get("animal") || "",
+        animal_id: searchParams.get("animal") || animalId || "",
         full_name: "",
         email: "",
         phone: "",
@@ -171,9 +172,6 @@ return (
     <main className={styles.page}>
         <div className={styles.container}>
 
-            <Link to="/dashboard" className={styles.link}>
-                ← Back to Dashboard
-            </Link>
 
             <h1 className={`${styles.heading} mt-6`}>
                 Adoption Application

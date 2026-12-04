@@ -96,9 +96,9 @@ export default function AnimalCard({ animal }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <div className="flex flex-col overflow-hidden rounded-3xl border border-stone-200/70 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
 
-      <div className="relative h-56 bg-stone-100">
+      <div className="relative aspect-[4/3] bg-amber-50">
         {animal.image_url ? (
           <img
             src={animal.image_url}
@@ -116,7 +116,7 @@ export default function AnimalCard({ animal }) {
         </span>
       </div>
 
-      <div className="p-5">
+      <div className="flex flex-1 flex-col p-5">
 
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-xl font-bold text-stone-800">
@@ -156,13 +156,13 @@ export default function AnimalCard({ animal }) {
           </span>
         </div>
 
-        <p className="mt-4 line-clamp-2 text-sm text-stone-600">
+        <p className="mb-5 mt-4 line-clamp-2 text-sm text-stone-600">
           {animal.description || "No description available."}
         </p>
 
         <Link
           to={`/animals/${animal.id}`}
-          className="mt-5 flex w-full items-center justify-center rounded-xl bg-emerald-800 px-4 py-3 font-semibold text-white hover:bg-emerald-900"
+          className="mt-auto flex w-full items-center justify-center rounded-full bg-emerald-800 px-4 py-3 font-semibold text-white hover:bg-emerald-900"
         >
           View Profile
         </Link>
