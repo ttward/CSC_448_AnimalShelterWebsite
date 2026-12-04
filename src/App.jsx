@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Register from "./pages/Register.jsx";
@@ -9,20 +8,43 @@ import AdoptionApplication from "./pages/AdoptionApplication.jsx";
 import MedicalInfo from "./pages/MedicalInfo.jsx";
 import Contact from "./pages/Contact.jsx";
 import Profile from "./pages/Profile.jsx";
+import Animals from "./pages/Animals.jsx";
+import AnimalDetails from "./pages/AnimalDetails.jsx";
+import Favorites from "./pages/Favorites.jsx";
+import VolunteerRegistration from "./pages/VolunteerRegistration.jsx";
+import VolunteerOpportunities from "./pages/VolunteerOpportunities.jsx";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/register" replace />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/adopt" element={<AdoptionApplication />} />
+        {/* Public pages */}
+        <Route path="/" element={<Navigate to="/animals" replace />} />
+        <Route path="/animals" element={<Animals />} />
+        <Route path="/animals/:id" element={<AnimalDetails />} />
         <Route path="/medical/:animalId" element={<MedicalInfo />} />
         <Route path="/contact" element={<Contact />} />
+
+        {/* Volunteer Pages */}
+        <Route path="/volunteer-registration" element={<VolunteerRegistration />} />
+        <Route path="/volunteer-opportunities" element={<VolunteerOpportunities />} />
+
+        {/* Authentication */}
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+
+        {/* User pages */}
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/adopt" element={<AdoptionApplication />} />
+        <Route path="/adopt/:animalId" element={<AdoptionApplication />} />
+        <Route path="/favorites" element={<Favorites />} />
+
+        {/* Admin */}
+        <Route path="/admin" element={<AdminDashboard />} />
+
+        {/* Unknown pages */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

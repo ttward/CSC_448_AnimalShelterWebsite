@@ -262,7 +262,6 @@ export default function Dashboard() {
 
         {/* Welcome */}
         <section className="rounded-3xl bg-emerald-900 p-8 text-white shadow-lg">
-
           <p className="text-sm font-medium text-emerald-100">
             Welcome back!
           </p>
@@ -276,6 +275,33 @@ export default function Dashboard() {
             community. Your next best friend could be waiting
             for you!
           </p>
+
+          <Link
+            to="/animals"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold !text-emerald-900 transition hover:bg-emerald-50"
+          >
+            <PawPrint size={20} />
+            Browse Animals
+            <ArrowRight size={18} />
+          </Link>
+
+          <Link
+            to="/volunteer-opportunities"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white px-6 py-3 font-semibold !text-white transition hover:bg-emerald-800"
+          >
+            <PawPrint size={20} />
+            Explore Volunteer Opportunities
+            <ArrowRight size={18} />
+          </Link>
+        
+          <Link
+            to="/volunteer-registration"
+            className="mt-3 inline-flex items-center gap-2 rounded-xl border border-white px-6 py-3 font-semibold text-white transition hover:bg-emerald-800"
+          >
+            <Heart size={20} />
+            Become a Volunteer
+            <ArrowRight size={18} />
+          </Link>
 
         </section>
 
